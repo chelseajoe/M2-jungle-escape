@@ -424,6 +424,7 @@ button:focus-visible{outline:4px solid #FFC93C;outline-offset:2px}
       <svg width="72" height="108" viewBox="0 0 200 300" id="logoArt" aria-hidden="true"></svg>
       <div><h1>Jungle Escape <span class="v2">v2</span></h1><p>Five new twists: a danger river, choose your path, quick bonus, monkey thieves and a crocodile chasing you!</p></div>
     </div>
+    <div class="phone-panel" id="phonePanel"></div>
     <div class="opts">
       <div class="opt"><h2>Teams</h2><div class="seg" id="segTeams"></div></div>
       <div class="opt"><h2>Pass to a new player after</h2><div class="seg" id="segPass"></div></div>
@@ -434,7 +435,6 @@ button:focus-visible{outline:4px solid #FFC93C;outline-offset:2px}
     <div class="keys-help" id="keysHelp"></div>
     <div class="items-help" id="twistsHelp"></div>
     <div class="items-help" id="itemsHelp"></div>
-    <div class="phone-panel" id="phonePanel"></div>
     <div class="go-row">
       <button class="chunky" id="goBtn">Start the race!</button>
       <button class="chunky" id="keyBtn">Answer key</button>
@@ -1156,7 +1156,7 @@ function phoneURL(){ const base = location.href.split("#")[0].split("?")[0].repl
 // ---- phones panel on the main menu ----
 function renderPhonePanel(){
   const box=$("#phonePanel"); if (!box) return; box.replaceChildren();
-  const head=el("div",{class:"pp-head"}, el("h2",{},"Team phones"));
+  const head=el("div",{class:"pp-head"}, el("h2",{},"Team phones: scan the QR code to join!"));
   box.append(head);
   if (!online){
     const msg = fbChecking ? "Connecting to your database…" : (FB && FB.error) ? "Phones can’t connect here. Phones work on your GitHub site (check firebase-config.js and Anonymous sign-in). You can still try the game with computer teams." : firebaseConfigured() ? "Phones connect when this game runs on your GitHub site." : "Add your Firebase settings to firebase-config.js to use phones.";
