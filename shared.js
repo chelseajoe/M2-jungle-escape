@@ -67,8 +67,12 @@ async function initFirebase(){
     const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
     const [appM, authM, dbM] = await Promise.all([import(base+"firebase-app.js"), import(base+"firebase-auth.js"), import(base+"firebase-database.js")]);
     const app = appM.getApps().find(a=>a.name==="jungle-escape") || appM.initializeApp(FB_CONFIG(), "jungle-escape");
-    await authM.signInAnonymously(authM.getAuth(app));
-    return { api: dbM, db: dbM.getDatabase(app) };
+    // sign in if Anonymous sign-in is on; if it is off, carry on anyway
+    // (databases with open rules still work without signing in)
+    let authErr=null;
+    try { await authM.signInAnonymously(authM.getAuth(app)); }
+    catch (e) { authErr=e; console.warn("Jungle Escape: anonymous sign-in failed, trying without it.", e); }
+    return { api: dbM, db: dbM.getDatabase(app), authErr };
   } catch (e) {
     console.warn("Jungle Escape: Firebase could not start.", e);
     return { error: e };
